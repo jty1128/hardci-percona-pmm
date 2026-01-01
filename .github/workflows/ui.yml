@@ -2,17 +2,8 @@
 name: UI
 
 on:
-  pull_request:
-    paths-ignore:
-      - "admin/**"
-      - "agent/**"
-      - "api-tests/**"
-      - "dev/docs/**"
-      - "documentation/**"
-      - "dashboards/**"
-      - "managed/**"
-      - "qan-api2/**"
-      - "vmproxy/**"
+  push:
+    branches: ["hardci300-*"]
 
 permissions:
   contents: read
@@ -34,7 +25,7 @@ jobs:
         run: corepack enable
 
       - name: Setup nodejs
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: ui/.nvmrc
           cache: pnpm
@@ -45,6 +36,9 @@ jobs:
 
       - name: Run lint
         run: make lint
+
+      - name: Check types
+        run: make check-types
 
       - name: Run unit tests
         run: make test
