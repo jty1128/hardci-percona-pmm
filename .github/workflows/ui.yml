@@ -2,17 +2,8 @@
 name: UI
 
 on:
-  pull_request:
-    paths-ignore:
-      - "admin/**"
-      - "agent/**"
-      - "api-tests/**"
-      - "dev/docs/**"
-      - "documentation/**"
-      - "dashboards/**"
-      - "managed/**"
-      - "qan-api2/**"
-      - "vmproxy/**"
+  push:
+    branches: ["hardci300-*"]
 
 permissions:
   contents: read
